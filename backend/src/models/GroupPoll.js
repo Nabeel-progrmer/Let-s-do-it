@@ -1,0 +1,6 @@
+import mongoose from 'mongoose';
+const optionSchema = new mongoose.Schema({ label: { type: String, required: true, trim: true, maxlength: 160 }, votes: { type: Number, default: 0, min: 0 } }, { _id: true });
+const voteSchema = new mongoose.Schema({ user: { type: mongoose.Schema.Types.ObjectId, required: true }, optionIds: [{ type: mongoose.Schema.Types.ObjectId }], votedAt: { type: Date, default: Date.now } }, { _id: false });
+const groupPollSchema = new mongoose.Schema({ group: { type: mongoose.Schema.Types.ObjectId, ref: 'Group', required: true, index: true }, creator: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }, question: { type: String, required: true, trim: true, maxlength: 300 }, mode: { type: String, enum: ['single', 'multiple'], default: 'single' }, options: { type: [optionSchema], validate: [(v) => v.length >= 2 && v.length <= 20, 'Polls need 2–20 options.'] }, deadline: { type: Date, required: true }, status: { type: String, enum: ['open', 'closed', 'cancelled'], default: 'open' }, resultsConfirmed: { type: Boolean, default: false }, votes: { type: [voteSchema], default: [] } }, { timestamps: true });
+groupPollSchema.index({ group: 1, status: 1, deadline: 1 });
+export const GroupPoll = mongoose.models.GroupPoll || mongoose.model('GroupPoll', groupPollSchema);

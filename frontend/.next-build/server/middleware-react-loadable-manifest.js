@@ -1,0 +1,1 @@
+self.__REACT_LOADABLE_MANIFEST='{"app\\\\groups\\\\[id]\\\\page.js -> @/services/api":{"id":1942,"files":[]}}';

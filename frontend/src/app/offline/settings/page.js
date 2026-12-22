@@ -1,0 +1,6 @@
+/* eslint-disable react/no-unescaped-entities */
+'use client';
+import { useState } from 'react';
+import Link from 'next/link';
+import { offlineClear } from '@/lib/offlineStore';
+export default function OfflineSettingsPage() { const [message, setMessage] = useState(''); return <section className="container max-w-3xl py-16"><Link href="/offline" className="text-sm text-ocean">← Back to offline companion</Link><p className="eyebrow mt-10">Privacy and storage</p><h1 className="page-title mt-2 text-4xl">Your offline boundary</h1><div className="surface-card mt-6 space-y-4 text-sm leading-7 text-ink/70"><p>Downloads stay in this browser's IndexedDB. They are scoped by this browser profile, not encrypted by the app, and may be visible to someone with device access.</p><p>Account data, access tokens, payment details and authenticated API responses are not stored by the service worker. Sign out and clear downloads before handing a shared device to someone else.</p><button className="button button-secondary" onClick={async () => { await offlineClear(); setMessage('All offline content cleared from this browser.'); }}>Clear all offline content</button>{message && <p className="form-success">{message}</p>}</div></section>; }

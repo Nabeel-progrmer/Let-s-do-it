@@ -1,0 +1,2 @@
+export const metadata = { title: 'Discover Pakistan — Let\'s Do It', description: 'A sourced, practical starting point for discovering Pakistan through the Global AI Travel Companion.', alternates: { canonical: '/pakistan' }, openGraph: { title: 'Discover Pakistan', description: 'Explore Pakistan through a global travel-planning lens.' } };
+export default function PakistanLayout({ children }) { return children; }

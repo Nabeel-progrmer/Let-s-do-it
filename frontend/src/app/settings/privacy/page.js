@@ -1,0 +1,5 @@
+'use client';
+import { useState } from 'react';
+import { apiRequest } from '@/services/api';
+import { AccountShell } from '@/components/AccountShell';
+export default function PrivacySettingsPage() { const [message, setMessage] = useState(''); async function exportData() { const result = await apiRequest('/users/me/data-export', { method: 'POST', body: '{}' }); setMessage(result.data.message); } async function deleteAccount() { if (window.prompt('Type DELETE MY ACCOUNT to confirm') === 'DELETE MY ACCOUNT') { const result = await apiRequest('/users/me/account', { method: 'DELETE', body: JSON.stringify({ confirmation: 'DELETE MY ACCOUNT' }) }); setMessage(result.data.message); } } return <AccountShell title="Your data, your say."><><p className="eyebrow">Settings / Privacy</p><div className="mt-8 max-w-xl space-y-4"><button className="button button-secondary w-full" onClick={exportData}>Request a data export</button><button className="button w-full bg-red-700 text-white" onClick={deleteAccount}>Request account deletion</button>{message && <p className="form-success">{message}</p>}</div></></AccountShell>; }

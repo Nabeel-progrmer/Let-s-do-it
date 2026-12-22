@@ -1,0 +1,3 @@
+'use client';
+import { useEffect, useState } from 'react';
+export function ConnectivityIndicator() { const [online, setOnline] = useState(true); useEffect(() => { setOnline(navigator.onLine); const on = () => setOnline(true); const off = () => setOnline(false); window.addEventListener('online', on); window.addEventListener('offline', off); return () => { window.removeEventListener('online', on); window.removeEventListener('offline', off); }; }, []); return <span className={`connectivity-pill ${online ? 'is-online' : 'is-offline'}`} aria-live="polite"><span aria-hidden="true">●</span>{online ? 'Online' : 'Offline — downloaded content available'}</span>; }

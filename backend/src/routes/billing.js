@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { requireAuth, requireCsrf } from '../middleware/auth.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+import * as billing from '../controllers/billingController.js';
+export const billingRouter = Router();
+billingRouter.get('/plans', asyncHandler(billing.plans));
+billingRouter.post('/webhooks/:provider', asyncHandler(billing.webhook));
+billingRouter.use(requireAuth);
+billingRouter.get('/subscription', asyncHandler(billing.subscription));
+billingRouter.get('/account', asyncHandler(billing.account));
+billingRouter.post('/checkout', requireCsrf, asyncHandler(billing.checkout));
+billingRouter.post('/cancel', requireCsrf, asyncHandler(billing.cancel));
+billingRouter.get('/history', asyncHandler(billing.history));

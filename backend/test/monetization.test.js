@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { currentPlan, hasEntitlement, launchPrice, planLimits, PLAN_DEFINITIONS } from '../src/services/entitlementService.js';
+test('free and premium entitlements are explicit and payment independent', () => {
+  assert.equal(PLAN_DEFINITIONS.free.priceMinor, 0);
+  assert.equal(currentPlan(null), 'free');
+  assert.equal(hasEntitlement({ planKey: 'premium', status: 'active' }), true);
+  assert.equal(hasEntitlement({ planKey: 'premium', status: 'cancelled' }), false);
+  assert.equal(currentPlan({ planKey: 'premium', status: 'expired' }), 'free');
+  assert.equal(PLAN_DEFINITIONS.free.aiCredits, 30);
+  assert.equal(PLAN_DEFINITIONS.premium.aiCredits, 300);
+  assert.equal(PLAN_DEFINITIONS.premium.promotion.enabled, false);
+  assert.equal(currentPlan({ planKey: 'premium', status: 'active', currentPeriodEnd: new Date(Date.now() - 1000) }), 'free');
+  assert.equal(launchPrice(300), 60);
+  assert.equal(launchPrice(900), 180);
+  assert.equal(PLAN_DEFINITIONS.travel_plus_monthly.priceMinor, 300);
+  assert.equal(PLAN_DEFINITIONS.travel_plus_annual.priceMinor, 3000);
+  assert.equal(PLAN_DEFINITIONS.travel_pro_monthly.priceMinor, 900);
+  assert.equal(PLAN_DEFINITIONS.travel_pro_annual.priceMinor, 9000);
+  assert.equal(currentPlan({ planKey: 'travel_plus_monthly', status: 'active' }), 'plus');
+  assert.equal(currentPlan({ planKey: 'travel_pro_annual', status: 'active' }), 'pro');
+  assert.equal(planLimits('plus').maxActiveTrips, 10);
+  assert.equal(planLimits('pro').maxActiveTrips, 50);
+});

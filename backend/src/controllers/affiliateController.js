@@ -1,0 +1,1 @@
+export function status(req, res) { return res.json({ success: true, data: { enabled: false, providers: [], disclosure: 'No affiliate provider is active. The application does not show sponsored or fabricated results.' } }); }

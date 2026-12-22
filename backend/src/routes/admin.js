@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { requireAuth, requireCsrf } from '../middleware/auth.js';
+import { requireAdmin } from '../middleware/admin.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+import * as admin from '../controllers/adminController.js';
+export const adminRouter = Router();
+adminRouter.use(requireAuth, requireAdmin);
+adminRouter.get('/overview', asyncHandler(admin.overview));
+adminRouter.get('/entitlements', asyncHandler(admin.entitlements));
+adminRouter.post('/entitlements/:userId/grant', requireCsrf, asyncHandler(admin.grantPremium));
+adminRouter.delete('/entitlements/:userId/grant', requireCsrf, asyncHandler(admin.revokePremium));
+adminRouter.get('/partners', asyncHandler(admin.partners));
+adminRouter.patch('/partners/:id', requireCsrf, asyncHandler(admin.reviewPartner));

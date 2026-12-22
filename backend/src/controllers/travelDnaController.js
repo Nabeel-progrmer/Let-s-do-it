@@ -1,0 +1,6 @@
+import { User } from '../models/User.js';
+import { availableTravelDna, sanitizeTravelDna, scoreDestinations } from '../services/personalizationService.js';
+export async function getTravelDna(req, res) { return res.json({ success: true, data: { travelDna: req.auth.user.travelDna, availableOptions: availableTravelDna } }); }
+export async function updateTravelDna(req, res) { const current = req.auth.user.travelDna?.toObject?.() || req.auth.user.travelDna || {}; const next = sanitizeTravelDna(req.body, current); const user = await User.findByIdAndUpdate(req.auth.user._id, { $set: { travelDna: { ...next, updatedAt: new Date() } } }, { new: true }); return res.json({ success: true, data: { travelDna: user.travelDna } }); }
+export async function deleteTravelDna(req, res) { const user = await User.findByIdAndUpdate(req.auth.user._id, { $set: { travelDna: { personalizationEnabled: true, onboardingCompleted: false, interests: [], preferredEnvironments: [], foodPreferences: [], travelPriorities: [], updatedAt: new Date() } } }, { new: true }); return res.json({ success: true, data: { travelDna: user.travelDna } }); }
+export async function personalization(req, res) { const dna = req.auth.user.travelDna || {}; return res.json({ success: true, data: { enabled: dna.personalizationEnabled !== false, recommendations: scoreDestinations(dna) } }); }

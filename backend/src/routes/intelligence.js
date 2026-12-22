@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { optionalAuth } from '../middleware/optionalAuth.js';
+import { requireAuth } from '../middleware/auth.js';
+import { authRateLimit } from '../middleware/rateLimits.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+import * as intelligence from '../controllers/intelligenceController.js';
+export const intelligenceRouter = Router();
+intelligenceRouter.get('/geocode', authRateLimit, asyncHandler(intelligence.search));
+intelligenceRouter.get('/route', authRateLimit, asyncHandler(intelligence.route));
+intelligenceRouter.get('/destinations/:id', authRateLimit, optionalAuth, asyncHandler(intelligence.destination));
+intelligenceRouter.get('/trips/:tripId', requireAuth, asyncHandler(intelligence.trip));

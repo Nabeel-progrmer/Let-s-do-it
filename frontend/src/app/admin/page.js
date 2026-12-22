@@ -1,0 +1,5 @@
+'use client';
+import { useEffect, useState } from 'react';
+import { AccountShell } from '@/components/AccountShell';
+import { apiRequest } from '@/services/api';
+export default function AdminPage() { const [data, setData] = useState(null); const [error, setError] = useState(''); useEffect(() => { apiRequest('/admin/overview').then((result) => setData(result.data)).catch((err) => setError(err.message)); }, []); return <AccountShell title="Owner operations."><p className="eyebrow">Restricted administration</p>{error && <p className="form-error mt-5">{error}</p>}{data && <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{[['Users', data.users], ['Active subscriptions', data.activeSubscriptions], ['Pending partners', data.pendingPartners], ['Payments', data.paymentsEnabled ? 'Enabled' : 'Disabled']].map(([label, value]) => <article className="surface-card" key={label}><p className="text-sm text-ink/55">{label}</p><p className="mt-2 text-3xl font-semibold">{value}</p></article>)}</div>}</AccountShell>; }

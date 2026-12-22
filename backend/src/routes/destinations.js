@@ -1,0 +1,14 @@
+import { Router } from 'express';
+import { authRateLimit } from '../middleware/rateLimits.js';
+import { optionalAuth } from '../middleware/optionalAuth.js';
+import { requireAuth, requireCsrf } from '../middleware/auth.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+import * as destinations from '../controllers/destinationController.js';
+export const destinationsRouter = Router();
+destinationsRouter.get('/', authRateLimit, asyncHandler(destinations.list));
+destinationsRouter.get('/compare', asyncHandler(destinations.compare));
+destinationsRouter.get('/recommendations', optionalAuth, asyncHandler(destinations.recommendations));
+destinationsRouter.get('/saved', requireAuth, asyncHandler(destinations.saved));
+destinationsRouter.get('/:id', asyncHandler(destinations.detail));
+destinationsRouter.post('/:id/save', requireAuth, requireCsrf, asyncHandler(destinations.save));
+destinationsRouter.delete('/:id/save', requireAuth, requireCsrf, asyncHandler(destinations.unsave));

@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const schema = new mongoose.Schema({ user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, unique: true, index: true }, planKey: { type: String, enum: ['premium'], default: 'premium' }, source: { type: String, enum: ['owner_complimentary', 'admin_complimentary'], required: true }, grantedAt: { type: Date, default: Date.now }, expiresAt: { type: Date, default: null }, revokedAt: { type: Date, default: null }, grantedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null } }, { timestamps: true });
+export const ComplimentaryEntitlement = mongoose.models.ComplimentaryEntitlement || mongoose.model('ComplimentaryEntitlement', schema);

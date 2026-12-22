@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const profileSchema = new mongoose.Schema({ owner: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, unique: true, index: true }, businessName: { type: String, required: true, maxlength: 160 }, category: { type: String, required: true, maxlength: 80 }, description: { type: String, required: true, maxlength: 2000 }, verificationStatus: { type: String, enum: ['pending', 'verified', 'rejected'], default: 'pending' }, active: { type: Boolean, default: false } }, { timestamps: true });
+export const PartnerProfile = mongoose.models.PartnerProfile || mongoose.model('PartnerProfile', profileSchema);

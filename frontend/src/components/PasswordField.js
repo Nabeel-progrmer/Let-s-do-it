@@ -1,0 +1,3 @@
+'use client';
+import { useState } from 'react';
+export function PasswordField({ label = 'Password', name = 'password', required = true, autoComplete = 'current-password' }) { const [visible, setVisible] = useState(false); return <label className="field-label">{label}<span className="relative mt-2 block"><input className="field-input pr-16" type={visible ? 'text' : 'password'} name={name} required={required} autoComplete={autoComplete} minLength="10" /><button type="button" className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-ink/55" onClick={() => setVisible(!visible)}>{visible ? 'Hide' : 'Show'}</button></span></label>; }

@@ -1,0 +1,18 @@
+import { Router } from 'express';
+import { authRateLimit, recoveryRateLimit } from '../middleware/rateLimits.js';
+import { requireAuth, requireCsrf } from '../middleware/auth.js';
+import * as auth from '../controllers/authController.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+import { startGoogle, googleCallback } from '../controllers/googleController.js';
+export const authRouter = Router();
+authRouter.get('/google', startGoogle);
+authRouter.get('/google/callback', asyncHandler(googleCallback));
+authRouter.post('/register', authRateLimit, asyncHandler(auth.register));
+authRouter.post('/login', authRateLimit, asyncHandler(auth.login));
+authRouter.post('/logout', requireCsrf, asyncHandler(auth.logout));
+authRouter.post('/refresh', asyncHandler(auth.refresh));
+authRouter.get('/me', requireAuth, asyncHandler(auth.me));
+authRouter.post('/verify-email', recoveryRateLimit, asyncHandler(auth.verifyEmail));
+authRouter.post('/resend-verification', recoveryRateLimit, asyncHandler(auth.resendVerification));
+authRouter.post('/forgot-password', recoveryRateLimit, asyncHandler(auth.forgotPassword));
+authRouter.post('/reset-password', recoveryRateLimit, asyncHandler(auth.resetPassword));

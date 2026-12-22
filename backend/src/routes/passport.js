@@ -1,0 +1,16 @@
+import { Router } from 'express';
+import { requireAuth, requireCsrf } from '../middleware/auth.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+import * as passport from '../controllers/passportController.js';
+export const passportRouter = Router();
+passportRouter.use(requireAuth);
+passportRouter.get('/', asyncHandler(passport.overview));
+passportRouter.patch('/', requireCsrf, asyncHandler(passport.updatePassport));
+passportRouter.get('/visits', asyncHandler(passport.listVisits));
+passportRouter.post('/visits', requireCsrf, asyncHandler(passport.createVisit));
+passportRouter.get('/visits/:visitId', asyncHandler(passport.getVisit));
+passportRouter.patch('/visits/:visitId', requireCsrf, asyncHandler(passport.updateVisit));
+passportRouter.delete('/visits/:visitId', requireCsrf, asyncHandler(passport.deleteVisit));
+passportRouter.get('/stamps', asyncHandler(passport.stamps));
+passportRouter.get('/achievements', asyncHandler(passport.achievements));
+passportRouter.get('/timeline', asyncHandler(passport.timeline));

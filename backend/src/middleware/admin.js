@@ -1,0 +1,1 @@
+export function requireAdmin(req, res, next) { if (req.auth?.user?.accountRole !== 'admin') return res.status(403).json({ success: false, error: { code: 'ADMIN_REQUIRED', message: 'Administrator access is required.' } }); next(); }

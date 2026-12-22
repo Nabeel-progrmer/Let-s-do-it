@@ -1,0 +1,16 @@
+import { Router } from 'express';
+import { requireAuth } from '../middleware/auth.js';
+import { authRateLimit } from '../middleware/rateLimits.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+import * as safety from '../controllers/safetyController.js';
+export const safetyRouter = Router();
+safetyRouter.get('/countries', authRateLimit, safety.countries);
+safetyRouter.get('/emergency', authRateLimit, safety.emergency);
+safetyRouter.get('/embassies', authRateLimit, safety.embassy);
+safetyRouter.get('/alerts', authRateLimit, safety.safetyAlerts);
+safetyRouter.get('/nearby', authRateLimit, safety.nearbyResources);
+safetyRouter.get('/profile', requireAuth, asyncHandler(safety.profile));
+safetyRouter.put('/profile', requireAuth, asyncHandler(safety.updateProfile));
+safetyRouter.post('/contacts', requireAuth, asyncHandler(safety.addContact));
+safetyRouter.delete('/contacts/:id', requireAuth, asyncHandler(safety.removeContact));
+safetyRouter.post('/sos/prepare', requireAuth, asyncHandler(safety.prepareSos));

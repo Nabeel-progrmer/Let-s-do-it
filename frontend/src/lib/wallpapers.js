@@ -1,0 +1,11 @@
+export const wallpaperCatalog = [
+  { id: 'coast-global', src: '/wallpapers/coast.svg', place: 'Coastal horizons', region: 'Global coastal regions', categories: ['coast', 'ocean', 'island'], description: 'An original illustration inspired by shorelines, islands, and open water.', license: 'Original artwork created for Let\'s Do It.' },
+  { id: 'city-global', src: '/wallpapers/city.svg', place: 'Historic city dusk', region: 'Global cities', categories: ['city', 'architecture', 'culture'], description: 'An original illustration for old streets, landmarks, and city light.', license: 'Original artwork created for Let\'s Do It.' },
+  { id: 'mountain-global', src: '/wallpapers/mountain.svg', place: 'Mountain country', region: 'Global mountain regions', categories: ['mountain', 'forest', 'nature'], description: 'An original illustration inspired by high country and quiet valleys.', license: 'Original artwork created for Let\'s Do It.' },
+  { id: 'polar-global', src: '/wallpapers/polar.svg', place: 'Polar landscapes', region: 'Antarctica and polar regions', categories: ['polar', 'ice', 'nature'], description: 'An original illustration for remote ice, sea, and research-region scenery.', license: 'Original artwork created for Let\'s Do It.' }
+];
+
+const regionHints = { pakistan: ['city-global', 'coast-global'], india: ['city-global', 'coast-global'], england: ['city-global', 'coast-global'], denmark: ['coast-global', 'city-global'], turkey: ['city-global', 'mountain-global'], antarctica: ['polar-global'], ocean: ['coast-global'], islands: ['coast-global'] };
+export function normalizeRegion(value) { return String(value || '').trim().slice(0, 80); }
+export function chooseWallpapers(region) { const key = normalizeRegion(region).toLowerCase(); const ids = Object.entries(regionHints).find(([hint]) => key.includes(hint))?.[1]; return ids ? [...ids.map((id) => wallpaperCatalog.find((item) => item.id === id)), ...wallpaperCatalog.filter((item) => !ids.includes(item.id))] : wallpaperCatalog; }
+export function dailyIndex(region, date = new Date()) { const seed = `${normalizeRegion(region).toLowerCase()}|${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`; let hash = 0; for (const char of seed) hash = (hash * 31 + char.charCodeAt(0)) >>> 0; return hash; }

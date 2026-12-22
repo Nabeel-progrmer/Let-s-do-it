@@ -1,0 +1,4 @@
+import mongoose from 'mongoose';
+const listingSchema = new mongoose.Schema({ partner: { type: mongoose.Schema.Types.ObjectId, ref: 'PartnerProfile', required: true, index: true }, title: { type: String, required: true, trim: true, maxlength: 160 }, description: { type: String, required: true, trim: true, maxlength: 2000 }, category: { type: String, required: true, maxlength: 80 }, destination: { type: String, default: '', maxlength: 120 }, status: { type: String, enum: ['draft', 'pending', 'published', 'rejected'], default: 'draft', index: true }, pricingNote: { type: String, default: '', maxlength: 500 } }, { timestamps: true });
+listingSchema.index({ status: 1, category: 1, createdAt: -1 });
+export const MarketplaceListing = mongoose.models.MarketplaceListing || mongoose.model('MarketplaceListing', listingSchema);

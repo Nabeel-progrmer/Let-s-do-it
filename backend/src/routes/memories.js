@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { requireAuth, requireCsrf } from '../middleware/auth.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+import * as memories from '../controllers/memoryController.js';
+export const memoriesRouter = Router();
+memoriesRouter.use(requireAuth);
+memoriesRouter.get('/', asyncHandler(memories.list));
+memoriesRouter.post('/', requireCsrf, asyncHandler(memories.create));
+memoriesRouter.get('/:id', asyncHandler(memories.get));
+memoriesRouter.patch('/:id', requireCsrf, asyncHandler(memories.update));
+memoriesRouter.delete('/:id', requireCsrf, asyncHandler(memories.remove));
+memoriesRouter.patch('/settings', requireCsrf, asyncHandler(memories.settings));
+memoriesRouter.delete('/', requireCsrf, asyncHandler(memories.clear));

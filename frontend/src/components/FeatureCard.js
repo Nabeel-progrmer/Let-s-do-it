@@ -1,0 +1,1 @@
+export function FeatureCard({ icon, title, text }) { return <article className="rounded-2xl border border-ink/10 bg-white/50 p-7"><span className="text-2xl text-coral" aria-hidden="true">{icon}</span><h3 className="mt-8 text-xl font-semibold">{title}</h3><p className="mt-3 leading-7 text-ink/65">{text}</p></article>; }

@@ -1,0 +1,7 @@
+'use client';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { AccountShell } from '@/components/AccountShell';
+import { apiRequest } from '@/services/api';
+function SubscriptionContent() { const [data, setData] = useState(null); const [message, setMessage] = useState(''); useEffect(() => { apiRequest('/billing/subscription').then((result) => setData(result.data)).catch((err) => setMessage(err.message)); }, []); return <><Link href="/pricing" className="text-sm font-semibold text-ocean">← View plans</Link><div className="mt-6"><p className="eyebrow">Your plan</p><h2 className="section-title text-3xl">Subscription</h2>{message && <p className="form-error mt-5">{message}</p>}{data && <div className="mt-6 grid gap-5 md:grid-cols-2"><article className="surface-card"><p className="text-sm text-ink/55">Current tier</p><h3 className="mt-2 text-3xl font-semibold capitalize">{data.currentPlan}</h3><p className="mt-3 text-sm leading-6 text-ink/60">Core travel features remain available in Free. No paid entitlement is active without verified payment confirmation.</p></article><article className="surface-card"><p className="text-sm text-ink/55">Payment status</p><h3 className="mt-2 text-xl font-semibold">{data.subscription ? data.subscription.status : 'No subscription'}</h3><p className="mt-3 text-sm text-ink/60">Checkout is provider-disabled until configured.</p></article></div>}</div></>; }
+export default function SubscriptionPage() { return <AccountShell title="Keep your plan clear."><SubscriptionContent /></AccountShell>; }

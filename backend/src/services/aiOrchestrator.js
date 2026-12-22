@@ -1,0 +1,8 @@
+import { env } from '../config/env.js';
+import { AiUsage } from '../models/AiUsage.js';
+import { ProviderConfigError, configuredProviders, getProviderConfig } from './providerRegistry.js';
+import { NormalizedProviderError, callProvider } from './providerAdapters.js';
+
+export async function orchestrate(messages, { userId, conversationId, provider } = {}) { const selected = provider || env.aiProvider; const started = Date.now(); let config; try { config = getProviderConfig(selected); const result = await callProvider(selected, messages, { timeoutMs: env.aiTimeoutMs, maxOutputTokens: env.aiMaxOutputTokens }); await record({ userId, conversationId, provider: result.provider, model: result.model, status: 'success', ...result.usage, durationMs: Date.now() - started }); return result; } catch (error) { const normalized = error instanceof ProviderConfigError || error instanceof NormalizedProviderError ? error : new NormalizedProviderError('PROVIDER_ERROR', 'AI request failed.'); await record({ userId, conversationId, provider: selected, model: config?.model || 'unavailable', status: 'error', errorCategory: normalized.code || normalized.category, durationMs: Date.now() - started }); throw normalized; } }
+async function record(value) { if (!value.userId) return; await AiUsage.create(value).catch(() => {}); }
+export function aiStatus() { return { enabled: env.aiEnabled, configuredProvider: env.aiEnabled ? env.aiProvider || null : null, configuredProviders: configuredProviders(), model: env.aiEnabled && env.aiProvider ? (() => { try { return getProviderConfig(env.aiProvider).model; } catch { return null; } })() : null }; }

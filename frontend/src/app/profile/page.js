@@ -1,0 +1,4 @@
+'use client';
+import { AccountShell, useAccount } from '@/components/AccountShell';
+function ProfileContent() { const user = useAccount(); return <div className="max-w-xl rounded-2xl border border-ink/10 bg-white/60 p-7"><dl className="space-y-5"><div><dt className="text-sm text-ink/55">Full name</dt><dd className="mt-1 text-lg">{user.fullName}</dd></div><div><dt className="text-sm text-ink/55">Email</dt><dd className="mt-1 text-lg">{user.email}</dd></div><div><dt className="text-sm text-ink/55">Email status</dt><dd className="mt-1 text-lg">{user.emailVerified ? 'Verified' : 'Needs verification'}</dd></div><div><dt className="text-sm text-ink/55">Member since</dt><dd className="mt-1 text-lg">{new Date(user.createdAt).toLocaleDateString()}</dd></div></dl></div>; }
+export default function ProfilePage() { return <AccountShell title="Your profile."><ProfileContent /></AccountShell>; }

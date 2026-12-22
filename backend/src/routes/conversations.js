@@ -1,0 +1,14 @@
+import { Router } from 'express';
+import { requireAuth, requireCsrf } from '../middleware/auth.js';
+import { authRateLimit } from '../middleware/rateLimits.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+import * as conversations from '../controllers/conversationController.js';
+export const conversationsRouter = Router();
+conversationsRouter.use(requireAuth);
+conversationsRouter.get('/status', conversations.status);
+conversationsRouter.get('/', asyncHandler(conversations.list));
+conversationsRouter.post('/', requireCsrf, asyncHandler(conversations.create));
+conversationsRouter.get('/:id', asyncHandler(conversations.get));
+conversationsRouter.patch('/:id', requireCsrf, asyncHandler(conversations.rename));
+conversationsRouter.delete('/:id', requireCsrf, asyncHandler(conversations.remove));
+conversationsRouter.post('/:id/messages', authRateLimit, requireCsrf, asyncHandler(conversations.message));

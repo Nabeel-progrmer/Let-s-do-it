@@ -1,0 +1,7 @@
+'use client';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { AccountShell } from '@/components/AccountShell';
+import { apiRequest } from '@/services/api';
+function AchievementsContent() { const [items, setItems] = useState(null); useEffect(() => { apiRequest('/passport/achievements').then((result) => setItems(result.data.achievements)).catch(() => setItems([])); }, []); return <><Link href="/passport" className="text-sm font-semibold text-ocean">← Passport overview</Link><div className="mt-6"><p className="eyebrow">Earned from real records</p><h2 className="section-title text-3xl">Travel achievements</h2><p className="mt-2 text-ink/60">Every badge is calculated from destinations you explicitly marked as visited.</p>{items === null ? <div className="empty-state mt-6">Calculating achievements…</div> : <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{items.map((item) => <article className="surface-card" key={item.key}><span className="achievement-icon">✦</span><h3 className="mt-5 text-xl font-semibold">{item.title}</h3><p className="mt-2 text-sm leading-6 text-ink/60">{item.description}</p><p className="mt-5 text-xs text-ocean">Unlocked {String(item.unlockedAt).slice(0, 10)}</p></article>)}{!items.length && <div className="empty-state sm:col-span-2 lg:col-span-3">Add a confirmed journey to unlock your first achievement.</div>}</div>}</div></>; }
+export default function PassportAchievementsPage() { return <AccountShell title="Celebrate the miles."><AchievementsContent /></AccountShell>; }

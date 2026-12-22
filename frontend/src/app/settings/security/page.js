@@ -1,0 +1,6 @@
+'use client';
+import { useState } from 'react';
+import { apiRequest } from '@/services/api';
+import { PasswordField } from '@/components/PasswordField';
+import { AccountShell } from '@/components/AccountShell';
+export default function SecurityPage() { const [message, setMessage] = useState(''); const [error, setError] = useState(''); async function submit(event) { event.preventDefault(); setMessage(''); setError(''); const data = Object.fromEntries(new FormData(event.currentTarget).entries()); try { const result = await apiRequest('/users/me/password', { method: 'POST', body: JSON.stringify(data) }); setMessage(result.data.message); event.currentTarget.reset(); } catch (submitError) { setError(submitError.message); } } return <AccountShell title="Keep your account yours."><form className="auth-card ml-0" onSubmit={submit}>{error && <p className="form-error">{error}</p>}{message && <p className="form-success">{message}</p>}<PasswordField label="Current password" /><PasswordField label="New password" name="newPassword" autoComplete="new-password" /><PasswordField label="Confirm new password" name="passwordConfirmation" autoComplete="new-password" /><button className="button button-primary">Change password</button></form></AccountShell>; }

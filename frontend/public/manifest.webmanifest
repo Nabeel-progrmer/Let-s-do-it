@@ -1,0 +1,14 @@
+{
+  "name": "Let's Do It — Global AI Travel Companion",
+  "short_name": "Let's Do It",
+  "description": "A thoughtful, offline-ready companion for discovering and planning the world.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f1e7",
+  "theme_color": "#102a43",
+  "categories": ["travel", "lifestyle", "navigation"],
+  "prefer_related_applications": false,
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }],
+  "screenshots": [{ "src": "/brand-social.svg", "sizes": "1200x630", "type": "image/svg+xml", "form_factor": "wide" }]
+}

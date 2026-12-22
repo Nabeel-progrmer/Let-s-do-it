@@ -1,0 +1,9 @@
+import Link from 'next/link';
+
+const checks = ['Confirm passport, visa and entry requirements with the relevant official authority.', 'Check current travel advisories, local access and seasonal conditions close to departure.', 'Keep transport, accommodation and emergency details from verified providers or authorities.', 'Add buffer time for weather, road conditions, border controls and changing plans.', 'Store important information securely and avoid placing private documents in public notes.'];
+
+export const metadata = { title: 'Pakistan travel guide | Let\'s Do It', description: 'A verification-first preparation checklist for researching travel in Pakistan.' };
+
+export default function PakistanTravelGuidePage() {
+  return <section className="container py-16 sm:py-24"><p className="eyebrow">Before departure</p><h1 className="page-title text-4xl sm:text-6xl">A verification-first travel guide.</h1><p className="prose-copy max-w-3xl">Use this checklist as a starting point. Requirements and conditions change, so the app intentionally does not present it as legal, medical, safety or live travel advice.</p><div className="surface-card mt-10 max-w-3xl"><ol className="space-y-5">{checks.map((check, index) => <li className="flex gap-4" key={check}><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ocean text-sm font-bold text-white">{index + 1}</span><span className="pt-1 text-sm leading-7 text-ink/75">{check}</span></li>)}</ol></div><div className="mt-8 flex flex-wrap gap-4 text-sm font-semibold text-ocean"><a href="https://tourism.gov.pk/" target="_blank" rel="noreferrer">Pakistan tourism sources</a><a href="https://whc.unesco.org/en/statesparties/pk" target="_blank" rel="noreferrer">UNESCO Pakistan heritage</a></div><Link className="button button-primary mt-8" href="/trips/new">Plan with a checklist</Link></section>;
+}
